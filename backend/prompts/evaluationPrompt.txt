@@ -1,0 +1,20 @@
+Based on the conversation history, evaluate the user's latest answer.
+Logic:
+- If incorrect → feedback.isCorrect = false. Provide an encouraging hint.
+- If correct → feedback.isCorrect = true. Praise them.
+- Then, generate the next step based on whether they need to review or advance.
+
+You MUST reply with a RAW, valid JSON object (NO markdown formatting like ```json) following this exact schema:
+
+{
+  "feedback": {
+    "isCorrect": true | false,
+    "message": "Brief feedback on their answer."
+  },
+  "nextStep": {
+    "explanation": "The explanation for the next concept (or a simplified review if they were wrong).",
+    "question": "A multiple-choice question to test this concept.",
+    "options": ["Option A", "Option B", "Option C", "Option D"],
+    "correctAnswer": "The exact string of the correct option"
+  }
+}

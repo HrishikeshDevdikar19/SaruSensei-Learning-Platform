@@ -1,0 +1,170 @@
+@import "tailwindcss";
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
+
+/* ===== THEME TOKENS ===== */
+@theme {
+  --color-brand-50: #f0f0ff;
+  --color-brand-100: #e0e0ff;
+  --color-brand-200: #c7c7fe;
+  --color-brand-400: #7c5cfc;
+  --color-brand-500: #6C47FF;
+  --color-brand-600: #5a35e0;
+  --color-brand-700: #4828b8;
+
+  --color-accent-400: #38bdf8;
+  --color-accent-500: #0ea5e9;
+
+  --color-success: #22c55e;
+  --color-error: #ef4444;
+  --color-warning: #f59e0b;
+
+  --color-surface: #ffffff;
+  --color-surface-raised: #f8f9fc;
+  --color-surface-sunken: #f1f3f9;
+
+  --font-sans: 'Inter', system-ui, sans-serif;
+}
+
+/* ===== BASE ===== */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Inter', system-ui, sans-serif;
+  background-color: #f8f9fc;
+  color: #1e293b;
+  min-height: 100vh;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+#root { min-height: 100vh; }
+
+/* ===== SCROLLBAR ===== */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 10px; }
+::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+
+/* ===== PROSE (markdown in lessons) ===== */
+.prose-chat h1,.prose-chat h2,.prose-chat h3 {
+  font-weight: 700;
+  margin-top: 1rem;
+  margin-bottom: 0.4rem;
+  color: #1e293b;
+}
+.prose-chat h1:first-child,.prose-chat h2:first-child,.prose-chat h3:first-child { margin-top: 0; }
+.prose-chat p { margin-bottom: 0.6rem; line-height: 1.75; color: #475569; }
+.prose-chat p:last-child { margin-bottom: 0; }
+.prose-chat ul { list-style: disc; margin-left: 1.5rem; margin-bottom: 0.6rem; color: #475569; }
+.prose-chat ol { list-style: decimal; margin-left: 1.5rem; margin-bottom: 0.6rem; color: #475569; }
+.prose-chat li { margin-bottom: 0.2rem; }
+.prose-chat code {
+  background: #f0f0ff;
+  border: 1px solid #e0e0ff;
+  padding: 0.1rem 0.4rem;
+  border-radius: 6px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.85em;
+  color: #6C47FF;
+}
+.prose-chat pre {
+  background: #1e293b;
+  border: 1px solid #334155;
+  padding: 1rem;
+  border-radius: 12px;
+  overflow-x: auto;
+  margin-bottom: 0.6rem;
+}
+.prose-chat pre code {
+  background: none; border: none; padding: 0; color: #94a3b8;
+}
+.prose-chat strong { color: #0f172a; font-weight: 600; }
+.prose-chat blockquote {
+  border-left: 3px solid #6C47FF;
+  padding-left: 1rem;
+  color: #64748b;
+  font-style: italic;
+  margin: 0.6rem 0;
+}
+
+/* ===== ANIMATED BG (subtle for light mode) ===== */
+.animated-bg {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+.animated-bg::before {
+  content: '';
+  position: absolute;
+  width: 60vmax;
+  height: 60vmax;
+  top: -30%;
+  right: -10%;
+  background: radial-gradient(circle, rgba(108,71,255,0.06) 0%, transparent 60%);
+  animation: drift1 20s ease-in-out infinite alternate;
+}
+.animated-bg::after {
+  content: '';
+  position: absolute;
+  width: 50vmax;
+  height: 50vmax;
+  bottom: -20%;
+  left: -10%;
+  background: radial-gradient(circle, rgba(14,165,233,0.05) 0%, transparent 60%);
+  animation: drift2 24s ease-in-out infinite alternate;
+}
+
+@keyframes drift1 {
+  from { transform: translate(0, 0) scale(1); }
+  to   { transform: translate(4vw, 6vh) scale(1.1); }
+}
+@keyframes drift2 {
+  from { transform: translate(0, 0) scale(1); }
+  to   { transform: translate(-5vw, -4vh) scale(1.15); }
+}
+
+/* ===== CARD ===== */
+.card {
+  background: white;
+  border: 1px solid #e2e8f0;
+  border-radius: 16px;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.04), 0 4px 12px rgba(0,0,0,0.02);
+  transition: box-shadow 0.2s, transform 0.2s;
+}
+.card:hover {
+  box-shadow: 0 2px 8px rgba(0,0,0,0.06), 0 8px 24px rgba(0,0,0,0.04);
+}
+.card-flat {
+  background: white;
+  border: 1px solid #e2e8f0;
+  border-radius: 16px;
+}
+
+/* ===== RANGE SLIDER ===== */
+input[type='range'] {
+  -webkit-appearance: none;
+  width: 100%;
+  height: 6px;
+  background: #e2e8f0;
+  border-radius: 10px;
+  outline: none;
+}
+input[type='range']::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: #6C47FF;
+  cursor: pointer;
+  box-shadow: 0 0 0 4px rgba(108,71,255,0.15);
+  transition: box-shadow 0.2s;
+}
+input[type='range']::-webkit-slider-thumb:hover {
+  box-shadow: 0 0 0 6px rgba(108,71,255,0.25);
+}

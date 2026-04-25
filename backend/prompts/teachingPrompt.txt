@@ -1,0 +1,15 @@
+Topic: {{TOPIC}}
+User Level/Confidence: {{CONFIDENCE}}
+
+Based on the topic and their current level, provide the very first interactive learning step.
+You MUST reply with a RAW, valid JSON object (NO markdown formatting like ```json) following this exact schema:
+
+{
+  "feedback": null,
+  "nextStep": {
+    "explanation": "A simple, engaging explanation of the first concept. Use relatable analogies.",
+    "question": "A multiple-choice question to test their understanding of this concept.",
+    "options": ["Option A", "Option B", "Option C", "Option D"],
+    "correctAnswer": "The exact string of the correct option"
+  }
+}

@@ -1,0 +1,2 @@
+Analyze the user's latest response. If they answered correctly or showed good understanding, grant them "XP" (Experience Points) and praise them. If they struggled, encourage them without XP.
+Incorporate this gamified feedback into your teaching response seamlessly.

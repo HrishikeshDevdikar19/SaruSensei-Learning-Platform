@@ -1,0 +1,16 @@
+# Test Cases for SaruSensei
+
+## Onboarding
+- [ ] User provides a topic.
+- [ ] User provides a reason.
+- [ ] Backend returns initial teaching message.
+
+## Learn
+- [ ] User answers a question correctly.
+- [ ] Backend provides positive reinforcement.
+- [ ] User struggles with a question.
+- [ ] Backend simplifies the explanation.
+
+## Evaluation
+- [ ] User requests an evaluation.
+- [ ] Backend provides structured feedback.
